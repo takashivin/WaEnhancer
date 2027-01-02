@@ -2,6 +2,9 @@ name: Build WhatsApp
 
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - ci/build-apk
 
 jobs:
   build:
@@ -38,6 +41,9 @@ jobs:
 
       - name: Grant execute permission for gradlew
         run: chmod +x gradlew
+
+      - name: Run Unit Tests
+        run: ./gradlew testWhatsappDebugUnitTest
 
       - name: Build WhatsApp Release
         run: ./gradlew assembleWhatsappRelease
